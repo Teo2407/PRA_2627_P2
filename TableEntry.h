@@ -36,7 +36,7 @@ class TableEntry {
         }
         }
 	friend std::ostream& operator<<(std::ostream &out, const TableEntry<V> &te){
-		out<<"clave: "<<te.key<<" "<<"Valor: "<<te.value;
+		out<<"(' "<<te.key<<" "<<"' => "<<te.value<<")";
 		return out;
 	}
 		
