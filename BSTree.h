@@ -42,7 +42,7 @@ class BSTree {
 	void print_inorder(std::ostream &out, BSNode<T>* n) const{
 		if(n != nullptr){
 			print_inorder(out, n->left);
-			out<<"bstree: "<<n->elem<<" ";
+			out<<n->elem<<" ";
 			print_inorder(out, n->right);
 			}
 	}	
@@ -78,8 +78,9 @@ class BSTree {
 			}
 				delete aux;
 		}
-		return n;
 		}
+		return n;
+		
 	}
 	T max(BSNode<T>* n) const{
 		if(n==nullptr){
@@ -106,13 +107,13 @@ class BSTree {
 
     public:
 	BSTree(){
-		root == nullptr;
+		root = nullptr;
 		nelem = 0;
 	}
 	int size() const{
 		return this->nelem;
 	}
-	T search(T e){
+	T search(T e) const{
 		return search(root, e)->elem;
 	}
 	T operator[](T e) const{
@@ -122,15 +123,15 @@ class BSTree {
 	       delete_cascade(root);
 	}
 	void insert(T e){
-		return insert(root, e);
+		root = insert(root, e);
 		nelem++;
 	}
-	friend std::ostream& operator<<(std::ostream &out, BSNode<T> &bst) {
+	friend std::ostream& operator<<(std::ostream &out,const BSTree<T> &bst) {
 		bst.print_inorder(out, bst.root);
 	return out;
 	}	
 	void remove(T e){
-		return remove(root, e);
+		root = remove(root, e);
 		nelem--;
 	}
 	
