@@ -33,7 +33,7 @@ class BSTreeDict: public Dict<V> {
 		void insert(std::string key, V value) override{
 			tree->insert(TableEntry<V>(key,value));
 		}
-		void remove(std::string key){
+		V remove(std::string key){
 			V val= search(key);
 			tree->remove(TableEntry<V>(key));
 			return val;
